@@ -1,0 +1,1 @@
+import{A as e,C as t,I as n,K as r,O as i,x as a,y as o}from"./XYsiXrPC.js";var s=t(`<div class="intro svelte-4qpkj3" aria-hidden="true"><span class="svelte-4qpkj3"> </span></div>`);function c(t,c){var l=s(),u=i(l),d=e(u,!0);r(l),n(()=>o(d,c.title)),a(t,l)}export{c as t};
