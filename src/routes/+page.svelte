@@ -6,7 +6,7 @@
 	const qna = [
 		{ q: 'Favourite game of all time', a: 'Phantom Blade Zero', color: 'var(--ember)' },
 		{ q: 'Favourite food', a: 'Salmon', color: 'var(--pink)' },
-		{ q: 'Favourite weapon', a: 'Katana', color: 'var(--cyan)' }
+		{ q: 'Favourite Handheld', a: 'Steam Deck', color: 'var(--cyan)' }
 	];
 
 	const workPortfolio = 'https://fru1tyyyy.github.io/';
