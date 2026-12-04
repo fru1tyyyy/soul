@@ -1,0 +1,63 @@
+/* Shared styles: dark ground like the work portfolio, with colourful game touches */
+:root {
+	color-scheme: dark;
+	--bg: #1c0205;
+	--card: #11111a;
+	--card2: #181825;
+	--line: #2a2a3e;
+	--ink: #f4f2ff;
+	--soft: #a8a5c6;
+	--pink: #ff3d9a;
+	--red: #ff2b4a;
+	--lav: #b9b8ff;
+	--gold: #ffb547;
+	--ember: #ff6a2b;
+	--cyan: #4fd6ff;
+	--lime: #6dff9a;
+	--W: #f4f4f4;
+	--Y: #ffd400;
+	--R: #e8202c;
+	--O: #ff7a00;
+	--G: #12b54a;
+	--B: #1e6bff;
+}
+* { box-sizing: border-box; min-width: 0; }
+html, body { margin: 0; }
+/* blood moon red, the same glow as the intro pop-up; fixed so it stays put while scrolling */
+body {
+	background: var(--bg) radial-gradient(circle at 50% 45%, #9b0d18 0%, #5c0610 45%, #1c0205 100%) fixed;
+	color: var(--ink); font: 16px/1.55 Rubik, system-ui, sans-serif; overflow-x: clip; }
+a { color: inherit; }
+img { max-width: 100%; }
+h1, h2, h3 { margin: 0; line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
+h1 {
+	font-weight: 900;
+	font-size: clamp(44px, 6vw, 72px);
+	background-image: linear-gradient(90deg, #fff 0%, #ff9ccc 45%, var(--red) 100%);
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	padding-bottom: 4px;
+}
+h2 { font-weight: 800; font-size: 24px; }
+h3 { font-weight: 800; font-size: 20px; }
+.px { font-family: 'Press Start 2P', monospace; font-size: 13px; line-height: 1.5; }
+.soft { color: var(--soft); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+
+.page { max-width: 1240px; margin: 0 auto; padding: clamp(26px, 4vw, 52px) max(4vw, 16px) 56px; }
+.head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 28px; margin-bottom: 28px; }
+.head p { margin: 10px 0 0; max-width: 56ch; font-size: 17px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; }
+.btn {
+	display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 10px 18px;
+	border-radius: 14px; border: 1px solid var(--line); background: var(--card2); color: var(--ink);
+	font: 700 16px Rubik, sans-serif; text-decoration: none; white-space: nowrap;
+}
+.btn.hot { background: linear-gradient(90deg, var(--pink), var(--red)); border-color: transparent; }
+.chip {
+	display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 99px;
+	background: var(--card2); border: 1px solid var(--line); font-weight: 500; font-size: 14px; white-space: nowrap;
+}
+.chip i { width: 9px; height: 9px; border-radius: 3px; background: var(--c, var(--pink)); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
