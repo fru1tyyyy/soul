@@ -45,7 +45,7 @@ h3 { font-weight: 800; font-size: 20px; }
 .soft { color: var(--soft); }
 a:focus-visible, button:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
 
-.page { max-width: 1240px; margin: 0 auto; padding: clamp(26px, 4vw, 52px) max(4vw, 16px) 56px; }
+.page { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: clamp(26px, 4vw, 52px) max(4vw, 16px) 56px; }
 .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 28px; margin-bottom: 28px; }
 .head p { margin: 10px 0 0; max-width: 56ch; font-size: 17px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; }

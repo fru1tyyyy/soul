@@ -47,9 +47,8 @@
 	</div>
 
 	<div class="sel">
-		<!-- 1: slides in from the left -->
 		<div class="card port slide">
-			<div class="frame"><img src={asset('avatar.png')} alt="Yu Been's profile picture: a black cat with glowing blue eyes" /></div>
+			<div class="frame"><img src={asset('avatar.png')} alt="pfp" /></div>
 			<div class="plate">
 				<div><h2>Yu Been</h2><div class="soft">Full-stack developer</div></div>
 				<div class="px ready">Ready</div>
@@ -59,14 +58,12 @@
 
 		<div class="right">
 			<div class="stats">
-				<!-- question cards: rain down last, right to left -->
 				{#each qna as s, i (s.q)}
 					<div class="card stat rain" style="--c:{s.color}; --i:{qna.length + 2 - i}"><span>{s.q}</span><b>{s.a}</b></div>
 				{/each}
 			</div>
 
 			<div class="two">
-				<!-- 6: third to fall -->
 				<div class="card pan hobbies rain" style="--i:2">
 					<h2>Hobbies</h2>
 					<div class="hob">
@@ -74,9 +71,8 @@
 							<span style="--c:{color}"><i></i>{name}</span>
 						{/each}
 					</div>
-					<div class="kil"><img src={asset('killua.png')} alt="Chibi Killua resting his chin on his hand next to a skateboard" /></div>
+					<div class="kil"><img src={asset('killua.png')} alt="killua" /></div>
 				</div>
-				<!-- 7: second to fall -->
 				<div class="card pan rain" style="--i:1">
 					<div class="gh">
 						<h2>Gym routine</h2>
@@ -94,7 +90,6 @@
 				</div>
 			</div>
 
-			<!-- 8: first to fall -->
 			<a class="card work rain" style="--i:0" href={workPortfolio}>
 				<div class="banner"><img src={asset('work-banner.webp')} alt="" /></div>
 				<div class="foot">
