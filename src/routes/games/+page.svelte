@@ -18,7 +18,7 @@
 		{ key: 'mhw', name: 'Monster Hunter: Wild', studio: 'Capcom', tags: ['Action RPG', 'Hunting'], cat: 'souls', img: '/games/mhw.jpg' },
 		{ key: 'lies', name: 'Lies of P', studio: 'Round8 Studio', tags: ['Soulslike', 'Gothic'], cat: 'souls', img: 'games/liesp.jpg' },
 		{ key: 'ds3', name: 'Dark Souls III', studio: 'FromSoftware', tags: ['Dark fantasy', 'Soulslike'], cat: 'souls', img: 'games/ds3.jpg' },
-		{ key: 'oni', name: 'Onimusha Way of the Sword', studio: 'CapCom', tags: ['Samurai', 'Swordplay'], cat: 'souls', img: 'games/onimusha.jpeg' },
+		{ key: 'oni', name: 'Onimusha Way of the Sword', studio: 'Capcom', tags: ['Samurai', 'Swordplay'], cat: 'souls', img: 'games/onimusha.jpeg' },
 
 		{ key: 'spidey1', name: "Marvel's Spider-Man", studio: 'Insomniac Games', tags: ['Open world', 'Superhero'], cat: 'hero', img: 'games/spiderman1.jpg' },
         { key: 'spidey2', name: "Marvel's Spider-Man: Miles Morales", studio: 'Insomniac Games', tags: ['Open world', 'Superhero'], cat: 'hero', img: 'games/miles.jpg' },
