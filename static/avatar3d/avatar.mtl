@@ -1,0 +1,42 @@
+newmtl Player1Mtl
+Material Color
+Ka 0.0666667 0.0666667 0.0666667
+Kd 0.0666667 0.0666667 0.0666667
+Ks 0.00418301 0.00418301 0.00418301 
+
+d 1
+
+Ns 0
+
+map_Ka body.png
+map_Kd body.png
+map_d body.png
+
+newmtl Handle2Mtl
+Material Color
+Ka 0.639216 0.635294 0.647059
+Kd 0.639216 0.635294 0.647059
+Ks 0.0401077 0.0398616 0.0405998 
+
+d 1
+
+Ns 0
+
+map_Ka sword2.png
+map_Kd sword2.png
+map_d sword2.png
+
+newmtl Handle1Mtl
+Material Color
+Ka 0.639216 0.635294 0.647059
+Kd 0.639216 0.635294 0.647059
+Ks 0.0401077 0.0398616 0.0405998 
+
+d 1
+
+Ns 0
+
+map_Ka sword1.png
+map_Kd sword1.png
+map_d sword1.png
+
