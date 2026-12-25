@@ -4,9 +4,9 @@
 	import RobloxAvatar from '#lib/components/RobloxAvatar.svelte';
 
 	const qna = [
-		{ q: 'Favourite game of all time', a: 'Phantom Blade Zero', color: 'var(--ember)' },
+		{ q: 'My Vibe', a: 'Chill', color: 'var(--ember)' },
 		{ q: 'Favourite food', a: 'Salmon', color: 'var(--pink)' },
-		{ q: 'Favourite Handheld', a: 'Steam Deck', color: 'var(--cyan)' }
+		{ q: 'Favourite Drink', a: 'Water', color: 'var(--cyan)' }
 	];
 
 	const workPortfolio = 'https://fru1tyyyy.github.io/';
@@ -71,7 +71,7 @@
 							<span style="--c:{color}"><i></i>{name}</span>
 						{/each}
 					</div>
-					<div class="kil"><img src={asset('killua.png')} alt="killua" /></div>
+					<div class="kil"><img src={asset('killua1.gif')} alt="killua" /></div>
 				</div>
 				<div class="card pan rain" style="--i:1">
 					<div class="gh">
@@ -91,7 +91,7 @@
 			</div>
 
 			<a class="card work rain" style="--i:0" href={workPortfolio} target="_blank" rel="noopener noreferrer">
-				<div class="banner"><img src={asset('work-banner.webp')} alt="" /></div>
+				<div class="banner"><img src={asset('killua.gif')} alt="" /></div>
 				<div class="foot">
 					<span>Visit my work portfolio</span>
 					<i aria-hidden="true">→</i>
@@ -399,12 +399,12 @@
 	}
 
 	.slide {
-		animation: slide-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 1.15s both;
+		animation: slide-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--rain-base, 1.35s) - 0.1s) both;
 	}
 
 	.rain {
 		animation: rain 0.75s cubic-bezier(0.3, 0, 0.3, 1) both;
-		animation-delay: calc(1.35s + var(--i) * 0.12s);
+		animation-delay: calc(var(--rain-base, 1.35s) + var(--i) * 0.12s);
 	}
 
 	@keyframes slide-in {

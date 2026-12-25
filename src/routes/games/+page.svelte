@@ -40,7 +40,7 @@
 	const steam = 'https://steamcommunity.com/id/fru1tyyyy/';
 
 	let filter = $state('souls');
-	let base = $state(1.35);
+	let base = $state('var(--rain-base, 1.35s)');
 
 	const shown = $derived(games.filter((g) => g.cat === filter));
 	const label = $derived(categories.find((c) => c.key === filter)?.label);
@@ -59,7 +59,7 @@
 			<div class="pick">
 				<label for="cat">Category</label>
 				<div class="sel">
-					<select id="cat" bind:value={filter} onchange={() => (base = 0.05)}>
+					<select id="cat" bind:value={filter} onchange={() => (base = '0.05s')}>
 						{#each categories as c (c.key)}<option value={c.key}>{c.label}</option>{/each}
 					</select>
 				</div>
@@ -71,11 +71,11 @@
 
 	{#key filter}
 		{#if shown.length === 0}
-			<p class="card empty rain" style="--i:0; --base:{base}s">No {label} games yet.</p>
+			<p class="card empty rain" style="--i:0; --base:{base}">No {label} games yet.</p>
 		{:else}
 			<div class="lib">
 				{#each shown as g, n (g.key)}
-					<article class="card gm rain" style="--i:{shown.length - 1 - n}; --base:{base}s">
+					<article class="card gm rain" style="--i:{shown.length - 1 - n}; --base:{base}">
 						{#if g.img}
 							<img src={asset(g.img)} alt="{g.name} cover" loading="lazy" />
 						{:else}

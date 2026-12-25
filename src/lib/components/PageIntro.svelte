@@ -1,10 +1,13 @@
 <script>
+	import { nav } from '#lib/nav.svelte.js';
 	let { title } = $props();
 </script>
 
-<div class="intro" aria-hidden="true">
-	<span>{title}</span>
-</div>
+{#if !nav.moved}
+	<div class="intro" aria-hidden="true">
+		<span>{title}</span>
+	</div>
+{/if}
 
 <style>
 	.intro {
