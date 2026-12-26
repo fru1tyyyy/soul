@@ -1,0 +1,117 @@
+{
+	"updated": "2026-12-26T17:17:26.851Z",
+	"games": {
+		"sekiro": {
+			"done": 34,
+			"total": 34
+		},
+		"pbz": {
+			"done": 66,
+			"total": 66
+		},
+		"wukong": {
+			"done": 81,
+			"total": 81
+		},
+		"elden": {
+			"done": 42,
+			"total": 42
+		},
+		"khazan": {
+			"done": 57,
+			"total": 57
+		},
+		"mhw": {
+			"done": 33,
+			"total": 50
+		},
+		"lies": {
+			"done": 53,
+			"total": 53
+		},
+		"ds3": {
+			"done": 32,
+			"total": 43
+		},
+		"oni": {
+			"done": 35,
+			"total": 52
+		},
+		"spidey1": {
+			"done": 78,
+			"total": 78
+		},
+		"spidey2": {
+			"done": 50,
+			"total": 50
+		},
+		"spidey3": {
+			"done": 43,
+			"total": 43
+		},
+		"batman1": {
+			"done": 33,
+			"total": 47
+		},
+		"batman2": {
+			"done": 41,
+			"total": 64
+		},
+		"batman3": {
+			"done": 31,
+			"total": 60
+		},
+		"batman4": {
+			"done": 103,
+			"total": 113
+		},
+		"jedi1": {
+			"done": 39,
+			"total": 39
+		},
+		"jedi2": {
+			"done": 53,
+			"total": 53
+		},
+		"re2": {
+			"done": 21,
+			"total": 44
+		},
+		"re3": {
+			"done": 17,
+			"total": 32
+		},
+		"re4": {
+			"done": 34,
+			"total": 46
+		},
+		"re7": {
+			"done": 22,
+			"total": 58
+		},
+		"re8": {
+			"done": 27,
+			"total": 56
+		},
+		"re9": {
+			"done": 40,
+			"total": 49
+		},
+		"tlou1": {
+			"done": 15,
+			"total": 29
+		},
+		"tlou2": {
+			"done": 3,
+			"total": 45
+		},
+		"hk": {
+			"done": 63,
+			"total": 63
+		},
+		"silksong": {
+			"done": 53,
+			"total": 56
+		}
+	}
+}

@@ -1,17 +1,22 @@
 <script>
 	import { asset } from '$app/paths';
-	import PageIntro from '#lib/components/PageIntro.svelte';
 	import RobloxAvatar from '#lib/components/RobloxAvatar.svelte';
+	import { reveal } from '#lib/reveal.js';
 
 	const qna = [
-		{ q: 'My Vibe', a: 'Chill', color: 'var(--ember)' },
-		{ q: 'Favourite food', a: 'Salmon', color: 'var(--pink)' },
-		{ q: 'Favourite Drink', a: 'Water', color: 'var(--cyan)' }
+		{ q: 'My Vibe', a: 'Chill', color: 'var(--ember)', pic: 'killua4.gif' },
+		{ q: 'Favourite food', a: 'Salmon', color: 'var(--pink)', pic: 'salmon.gif' }, 
+		{ q: 'Favourite Drink', a: 'Water', color: 'var(--cyan)', pic: 'water.gif' }
 	];
 
 	const workPortfolio = 'https://fru1tyyyy.github.io/';
 
-	const split = 'Push / Pull / Legs + Abs';
+	const socials = [
+		{ name: 'GitHub', href: 'https://github.com/fru1tyyyy', color: '#ffffff', icon: 'logos/github.png' },
+		{ name: 'Instagram', href: 'https://www.instagram.com/yubeen721/', color: '#ff5fa2', icon: 'logos/instagram.png' },
+		{ name: 'Steam', href: 'https://steamcommunity.com/id/fru1tyyyy/', color: '#4fd6ff', icon: 'logos/steam.png' }
+	];
+
 	const routine = [
 		{ day: 'Mon', type: 'pull', label: 'Pull', focus: 'Back, biceps', abs: true },
 		{ day: 'Tue', type: 'push', label: 'Push', focus: 'Chest, shoulders, triceps' },
@@ -21,7 +26,6 @@
 		{ day: 'Sat', type: 'rest', label: 'Rest', focus: 'Recover' },
 		{ day: 'Sun', type: 'rest', label: 'Rest', focus: 'Recover' }
 	];
-	const gymDays = routine.filter((d) => d.type !== 'rest').length;
 
 	let today = $state(-1);
 	$effect(() => {
@@ -29,7 +33,7 @@
 	});
 
 	const hobbies = [
-		['Gaming', '#ff6a2b'], ['Coding', '#4fd6ff'], ['Tech', '#b9b8ff'],
+		['Gaming', '#ff6a2b'], ['Coding', '#4fd6ff'], ['Cubing', '#b9b8ff'],
 		['Music', '#6dff9a'], ['Workout', '#e8202c'], ['Sleep', '#ffb9d6']
 	];
 </script>
@@ -39,16 +43,20 @@
 	<meta name="description" content="head"/>
 </svelte:head>
 
-<PageIntro title="Home" />
 
 <main class="page">
 	<div class="head">
 		<h1>Home</h1>
+		<div class="socials">
+			{#each socials as s (s.name)}
+				<a class="btn" href={s.href} target="_blank" rel="noopener noreferrer" style="--c:{s.color}"><img src={asset(s.icon)} alt="" />{s.name}</a>
+			{/each}
+		</div>
 	</div>
 
 	<div class="sel">
-		<div class="card port slide">
-			<div class="frame"><img src={asset('pfp.jpg')} alt="pfp" /></div>
+		<div class="card port slide" use:reveal>
+			<div class="frame"><img src={asset('killuapfp.jpg')} alt="pfp" /></div>
 			<div class="plate">
 				<div><h2>Yu Been</h2><div class="soft">Full-stack developer</div></div>
 				<div class="px ready">Ready</div>
@@ -59,12 +67,15 @@
 		<div class="right">
 			<div class="stats">
 				{#each qna as s, i (s.q)}
-					<div class="card stat rain" style="--c:{s.color}; --i:{qna.length + 2 - i}"><span>{s.q}</span><b>{s.a}</b></div>
+					<div class="card stat rain" use:reveal class:has-pic={s.pic} style="--c:{s.color}; --i:{qna.length + 2 - i}">
+						<span>{s.q}</span><b>{s.a}</b>
+						{#if s.pic}<img class="pic" src={asset(s.pic)} alt="" />{/if}
+					</div>
 				{/each}
 			</div>
 
 			<div class="two">
-				<div class="card pan hobbies rain" style="--i:2">
+				<div class="card pan hobbies rain" use:reveal style="--i:2">
 					<h2>Hobbies</h2>
 					<div class="hob">
 						{#each hobbies as [name, color] (name)}
@@ -73,10 +84,10 @@
 					</div>
 					<div class="kil"><img src={asset('killua1.gif')} alt="killua" /></div>
 				</div>
-				<div class="card pan rain" style="--i:1">
+				<div class="card pan rain" use:reveal style="--i:1">
 					<div class="gh">
 						<h2>Gym routine</h2>
-						<span class="soft small">{split} · {gymDays} days a week</span>
+						<img class="deku" src={asset('deku.gif')} alt="" />
 					</div>
 					<ul class="week">
 						{#each routine as d, i (d.day)}
@@ -90,7 +101,7 @@
 				</div>
 			</div>
 
-			<a class="card work rain" style="--i:0" href={workPortfolio} target="_blank" rel="noopener noreferrer">
+			<a class="card work rain" use:reveal style="--i:0" href={workPortfolio} target="_blank" rel="noopener noreferrer">
 				<div class="banner"><img src={asset('killua.gif')} alt="" /></div>
 				<div class="foot">
 					<span>Visit my work portfolio</span>
@@ -102,6 +113,28 @@
 </main>
 
 <style>
+	.socials {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+	}
+
+	.socials .btn {
+		transition: border-color 0.15s, transform 0.15s;
+	}
+
+	.socials .btn:hover {
+		border-color: var(--c);
+		transform: translateY(-2px);
+	}
+
+	.socials img {
+		flex: none;
+		width: 24px;
+		height: 24px;
+		object-fit: contain;
+	}
+
 	.sel {
 		display: grid;
 		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -164,6 +197,42 @@
 		display: grid;
 		gap: 8px;
 		align-content: start;
+	}
+
+	.stat {
+		--pic: 52px;
+		position: relative;
+		container-type: inline-size;
+	}
+
+	/* if the card is too narrow for the picture, hide it so it never covers the text */
+	@container (max-width: 160px) {
+		.pic {
+			display: none;
+		}
+
+		.has-pic span,
+		.has-pic b {
+			margin-right: 0;
+		}
+	}
+
+	.has-pic span,
+	.has-pic b {
+		margin-right: calc(var(--pic) + 10px);
+	}
+
+	/* small square picture on the right side of a card */
+	.pic {
+		position: absolute;
+		right: 12px;
+		top: 50%;
+		width: var(--pic);
+		height: var(--pic);
+		transform: translateY(-50%);
+		object-fit: cover;
+		border-radius: 12px;
+		border: 1px solid var(--line);
 	}
 
 	.stat span {
@@ -235,13 +304,21 @@
 		object-position: center bottom;
 	}
 
-	.small {
-		font-size: 14px;
+	.gh {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
 	}
 
-	.gh {
-		display: grid;
-		gap: 4px;
+	.deku {
+		flex: none;
+		height: 54px;
+		width: auto;
+		aspect-ratio: 16 / 9;
+		object-fit: contain;
+		border-radius: 10px;
+		border: 1px solid var(--line);
 	}
 
 	.week {
@@ -318,7 +395,6 @@
 		white-space: nowrap;
 	}
 
-	/* today's row lights up */
 	.week li.now {
 		background: var(--card2);
 		border-color: var(--c);
@@ -399,12 +475,12 @@
 	}
 
 	.slide {
-		animation: slide-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--rain-base, 1.35s) - 0.1s) both;
+		animation: slide-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--rain-base, 0.2s) - 0.1s) both;
 	}
 
 	.rain {
 		animation: rain 0.75s cubic-bezier(0.3, 0, 0.3, 1) both;
-		animation-delay: calc(var(--rain-base, 1.35s) + var(--i) * 0.12s);
+		animation-delay: calc(var(--rain-base, 0.2s) + var(--i) * 0.12s);
 	}
 
 	@keyframes slide-in {

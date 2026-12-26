@@ -1,9 +1,10 @@
 <script>
 	import { asset } from '$app/paths';
 	import { art } from '#lib/art.js';
-	import PageIntro from '#lib/components/PageIntro.svelte';
+	import steamData from '#lib/achievements.json';
 
 	const categories = [
+		{ key: 'all', label: 'All' },
 		{ key: 'souls', label: 'Combat' },
 		{ key: 'hero', label: 'Superhero' },
 		{ key: 'zombie', label: 'Zombie'}
@@ -39,18 +40,44 @@
 	];
 	const steam = 'https://steamcommunity.com/id/fru1tyyyy/';
 
-	let filter = $state('souls');
-	let base = $state('var(--rain-base, 1.35s)');
+	let selected = $state('all'); 
+	let filter = $state('all'); 
+	let leaving = $state(false);
+	let base = $state('var(--rain-base, 0.2s)');
 
-	const shown = $derived(games.filter((g) => g.cat === filter));
+	function changeCategory() {
+		if (leaving) return; 
+		if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+			filter = selected;
+			base = '0.05s';
+			return;
+		}
+		leaving = true;
+		setTimeout(() => {
+			filter = selected;
+			base = '0.05s';
+			leaving = false;
+		}, 1150);
+	}
+
+	const stats = (g) => steamData.games[g.key] ?? g.ach ?? null;
+
+	const sortName = (g) => g.name.replace(/^the\s+/i, '');
+	const byName = (a, b) => sortName(a).localeCompare(sortName(b), 'en', { sensitivity: 'base' });
+
+	const shown = $derived(games.filter((g) => filter === 'all' || g.cat === filter).sort(byName));
 	const label = $derived(categories.find((c) => c.key === filter)?.label);
+
+	const unlocked = $derived(shown.reduce((sum, g) => sum + (stats(g)?.done ?? 0), 0));
+	const possible = $derived(shown.reduce((sum, g) => sum + (stats(g)?.total ?? 0), 0));
+
+	const gap = $derived(Math.min(1, 8 / Math.max(shown.length - 1, 1)));
 </script>
 
 <svelte:head>
 	<title>Yu Been</title>
 </svelte:head>
 
-<PageIntro title="Games" />
 
 <main class="page">
 	<div class="head">
@@ -59,11 +86,14 @@
 			<div class="pick">
 				<label for="cat">Category</label>
 				<div class="sel">
-					<select id="cat" bind:value={filter} onchange={() => (base = '0.05s')}>
+					<select id="cat" bind:value={selected} onchange={changeCategory}>
 						{#each categories as c (c.key)}<option value={c.key}>{c.label}</option>{/each}
 					</select>
 				</div>
 				<span class="soft count">{shown.length} {shown.length === 1 ? 'game' : 'games'}</span>
+				{#if possible > 0}
+					<span class="trophies" title="Achievements unlocked in {label}">🏆 {unlocked.toLocaleString()} achievements</span>
+				{/if}
 			</div>
 		</div>
 		<a class="btn" href={steam} target="_blank" rel="noopener noreferrer">Add me on Steam</a>
@@ -73,9 +103,10 @@
 		{#if shown.length === 0}
 			<p class="card empty rain" style="--i:0; --base:{base}">No {label} games yet.</p>
 		{:else}
-			<div class="lib">
+			<div class="lib" class:leaving>
 				{#each shown as g, n (g.key)}
-					<article class="card gm rain" style="--i:{shown.length - 1 - n}; --base:{base}">
+					{@const s = stats(g)}
+					<article class="card gm rain" style="--i:{(shown.length - 1 - n) * gap}; --base:{base}">
 						{#if g.img}
 							<img src={asset(g.img)} alt="{g.name} cover" loading="lazy" />
 						{:else}
@@ -88,6 +119,12 @@
 							<div class="chips">
 								{#each g.tags as t (t)}<span class="chip">{t}</span>{/each}
 							</div>
+							{#if s && s.total > 0}
+								<div class="ach" class:full={s.done === s.total}>
+									<div class="row"><span>🏆 Achievements</span><b>{s.done} / {s.total}</b></div>
+									<div class="bar"><i style="width:{Math.round((s.done / s.total) * 100)}%"></i></div>
+								</div>
+							{/if}
 						</div>
 					</article>
 				{/each}
@@ -154,6 +191,57 @@
 		font-size: 14px;
 	}
 
+	.trophies {
+		font-size: 14px;
+		font-weight: 700;
+		padding: 4px 12px;
+		border-radius: 999px;
+		color: var(--gold);
+		border: 1px solid var(--gold);
+	}
+
+	.ach {
+		margin-top: 6px;
+		display: grid;
+		gap: 6px;
+	}
+
+	.ach .row {
+		display: flex;
+		justify-content: space-between;
+		font-size: 13px;
+		color: var(--soft);
+	}
+
+	.ach .row b {
+		color: var(--ink);
+	}
+
+	.bar {
+		height: 6px;
+		border-radius: 99px;
+		overflow: hidden;
+		background: var(--card2);
+		border: 1px solid var(--line);
+	}
+
+	.bar i {
+		display: block;
+		height: 100%;
+		border-radius: 99px;
+		background: linear-gradient(90deg, var(--ember), var(--gold));
+	}
+
+	/* 100% completed */
+	.ach.full .row b {
+		color: var(--gold);
+	}
+
+	.ach.full .bar i {
+		background: var(--gold);
+		box-shadow: 0 0 8px var(--gold);
+	}
+
 	.lib {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -188,11 +276,8 @@
 	}
 
 	.t {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: space-between;
-		align-items: baseline;
-		gap: 2px 10px;
+		display: grid;
+		gap: 2px;
 	}
 
 	.t h3 {
@@ -202,7 +287,6 @@
 	.t span {
 		font-size: 14px;
 		color: var(--soft);
-		white-space: nowrap;
 	}
 
 	.chip {

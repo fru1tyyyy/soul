@@ -9,5 +9,6 @@ const run = (command, env = {}) => execSync(command, { stdio: 'inherit', env: { 
 
 const hash = execSync('git rev-parse --short HEAD').toString().trim();
 
+run('node scripts/fetch-achievements.mjs'); // refresh Steam achievement numbers (skips itself if there is no key)
 run('npm run build', { BASE_PATH: `/${repo}` });
 run(`npx gh-pages -d build -t -m "deploy: ${hash}"`);

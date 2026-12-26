@@ -8,7 +8,7 @@
 
 	let { children } = $props();
 
-	const EXIT_MS = 1150; 
+	const exitMs = () => (matchMedia("(max-width: 900px)").matches ? 500 : 1150);
 	let leaving = false;
 
 	beforeNavigate((n) => {
@@ -28,7 +28,7 @@
 			document.documentElement.style.setProperty('--rain-base', '0.1s');
 			await goto(to); 
 			leaving = false;
-		}, EXIT_MS);
+		}, exitMs());
 	});
 </script>
 

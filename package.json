@@ -7,6 +7,7 @@
         "dev": "vite dev",
         "build": "vite build",
         "preview": "vite preview",
+        "achievements": "node scripts/fetch-achievements.mjs",
         "deploy": "node scripts/deploy.mjs"
     },
     "devDependencies": {
