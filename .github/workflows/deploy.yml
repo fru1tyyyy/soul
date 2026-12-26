@@ -1,21 +1,26 @@
-name: Update achievements and deploy
+name: Deploy to GitHub Pages
 
-# Runs by itself every day, and you can also start it by hand from the repo's "Actions" tab.
-# It asks Steam for your achievements, builds the site and publishes it to the gh-pages branch.
+# Runs every time you push to master, every day at 03:00 UTC (to refresh Steam achievements),
+# and whenever you press "Run workflow" in the repo's Actions tab.
+# Needs Settings -> Pages -> Source = "GitHub Actions".
 on:
+  push:
+    branches: [master]
   schedule:
-    - cron: '0 3 * * *' # every day at 03:00 UTC
+    - cron: '0 3 * * *'
   workflow_dispatch:
 
 permissions:
-  contents: write # lets the job push to the gh-pages branch
+  contents: read
+  pages: write
+  id-token: write
 
 concurrency:
-  group: deploy
+  group: pages
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -25,19 +30,25 @@ jobs:
           cache: npm
       - run: npm ci
 
+      # asks Steam for your achievements (skips itself if the STEAM_API_KEY secret is not set)
       - name: Fetch Steam achievements
         run: node scripts/fetch-achievements.mjs
         env:
           STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
 
-      - name: Build
-        run: npm run build
+      - run: npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build
 
-      - name: Publish to gh-pages
-        run: >
-          npx gh-pages -d build -t
-          -m "auto deploy: ${{ github.sha }}"
-          -u "github-actions <github-actions@users.noreply.github.com>"
-          -r "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
