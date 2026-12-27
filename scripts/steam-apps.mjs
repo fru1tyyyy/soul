@@ -32,5 +32,8 @@ export const steamApps = {
 	tlou2: 2531310,
 
 	hk: 367520,
-	silksong: 1030300
+	silksong: 1030300,
+	ori1: 387290,
+	ori2: 1057090,
+	celeste: 504230
 };

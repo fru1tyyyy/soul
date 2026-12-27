@@ -5,9 +5,9 @@
 
 	const categories = [
 		{ key: 'all', label: 'All' },
-		{ key: 'souls', label: 'Combat' },
-		{ key: 'hero', label: 'Superhero' },
-		{ key: 'zombie', label: 'Zombie'}
+		{ key: 'souls', label: 'Souls' },
+		{ key: '2d', label: '2D'},
+		{ key: 'hero', label: 'Superhero' }
 	];
 
 	const games = [
@@ -21,6 +21,12 @@
 		{ key: 'ds3', name: 'Dark Souls III', studio: 'FromSoftware', tags: ['Dark fantasy', 'Soulslike'], cat: 'souls', img: 'games/ds3.jpg' },
 		{ key: 'oni', name: 'Onimusha Way of the Sword', studio: 'Capcom', tags: ['Samurai', 'Swordplay'], cat: 'souls', img: 'games/onimusha.jpeg' },
 
+		{ key: 'celeste', name: 'Celeste', studio: 'Matt Makes Games', tags: ['Platformer', '2D'], cat: '2d', img: 'games/celeste.jpg' },
+		{ key: 'ori1', name: 'Ori and the Blind Forest', studio: 'Moon Studios', tags: ['Platformer', '2D'], cat: '2d', img: 'games/ori1.jpg' },
+		{ key: 'ori2', name: 'Ori and the Will of the Wisps', studio: 'Moon Studios', tags: ['Platformer', '2D'], cat: '2d', img: 'games/ori2.jpg' },
+		{ key: 'hk', name: 'Hollow Knight', studio: 'Team Cherry', tags: ['Metroidvania', '2D'], cat: '2d', img: 'games/hk.jpg' },
+		{ key: 'silksong', name: "Hollow Knight: Silksong", studio: 'Team Cherry', tags: ['Metroidvania', '2D'], cat: '2d', img: 'games/silksong.jpg' },
+
 		{ key: 'spidey1', name: "Marvel's Spider-Man", studio: 'Insomniac Games', tags: ['Open world', 'Superhero'], cat: 'hero', img: 'games/spiderman1.jpg' },
         { key: 'spidey2', name: "Marvel's Spider-Man: Miles Morales", studio: 'Insomniac Games', tags: ['Open world', 'Superhero'], cat: 'hero', img: 'games/miles.jpg' },
         { key: 'spidey3', name: "Marvel's Spider-Man 2", studio: 'Insomniac Games', tags: ['Open world', 'Superhero'], cat: 'hero', img: 'games/spiderman2.jpg' },
@@ -30,13 +36,6 @@
         { key: 'batman4', name: "Batman: Arkham Knight", studio: 'Rocksteady', tags: ['Action', 'Batmobile'], cat: 'hero', img: 'games/batman4.jpg' },
         { key: 'jedi1', name: 'Star Wars Jedi: Fallen Order', studio: 'Respawn', tags: ['Action adventure', 'Lightsaber'], cat: 'hero', img: 'games/jedi1.jpg' },
         { key: 'jedi2', name: 'Star Wars Jedi: Survivor', studio: 'Respawn', tags: ['Action adventure', 'Lightsaber'], cat: 'hero', img: 'games/jedi2.jpg' },
-
-		{ key: 're2', name: 'Resident Evil 2', studio: 'Capcom', tags: ['Survival horror', 'Zombies'], cat: 'zombie', img: 'games/re2.jpg' },
-        { key: 're3', name: 'Resident Evil 3', studio: 'Capcom', tags: ['Survival horror', 'Nemesis'], cat: 'zombie', img: 'games/re3.jpg' },
-        { key: 're4', name: 'Resident Evil 4', studio: 'Capcom', tags: ['Action horror', 'Remake'], cat: 'zombie', img: 'games/re4.jpg' },
-        { key: 're7', name: 'Resident Evil 7', studio: 'Capcom', tags: ['Survival horror', 'First person'], cat: 'zombie', img: 'games/re7.jpg' },
-        { key: 're8', name: 'Resident Evil Village', studio: 'Capcom', tags: ['Survival horror', 'Gothic'], cat: 'zombie', img: 'games/re8.jpg' },
-        { key: 're9', name: 'Resident Evil 9', studio: 'Capcom', tags: ['Survival horror', 'Zombies'], cat: 'zombie', img: 'games/re9.jpg' },
 	];
 	const steam = 'https://steamcommunity.com/id/fru1tyyyy/';
 

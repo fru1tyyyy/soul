@@ -32,9 +32,10 @@
 		today = (new Date().getDay() + 6) % 7;
 	});
 
+	// name, colour, icon (in static/icons)
 	const hobbies = [
-		['Gaming', '#ff6a2b'], ['Coding', '#4fd6ff'], ['Cubing', '#b9b8ff'],
-		['Music', '#6dff9a'], ['Workout', '#e8202c'], ['Sleep', '#ffb9d6']
+		['Gaming', '#ff6a2b', 'icons/gaming.png'], ['Coding', '#4fd6ff', 'icons/coding.png'], ['Cubing', '#b9b8ff', 'icons/cubing.png'],
+		['Music', '#6dff9a', 'icons/music.png'], ['Workout', '#e8202c', 'icons/workout.png'], ['Sleep', '#ffb9d6', 'icons/sleep.png']
 	];
 </script>
 
@@ -78,8 +79,8 @@
 				<div class="card pan hobbies rain" use:reveal style="--i:2">
 					<h2>Hobbies</h2>
 					<div class="hob">
-						{#each hobbies as [name, color] (name)}
-							<span style="--c:{color}"><i></i>{name}</span>
+						{#each hobbies as [name, color, icon] (name)}
+							<span style="--c:{color}"><img src={asset(icon)} alt="" />{name}</span>
 						{/each}
 					</div>
 					<div class="kil"><img src={asset('killua1.gif')} alt="killua" /></div>
@@ -205,7 +206,6 @@
 		container-type: inline-size;
 	}
 
-	/* if the card is too narrow for the picture, hide it so it never covers the text */
 	@container (max-width: 160px) {
 		.pic {
 			display: none;
@@ -222,7 +222,6 @@
 		margin-right: calc(var(--pic) + 10px);
 	}
 
-	/* small square picture on the right side of a card */
 	.pic {
 		position: absolute;
 		right: 12px;
@@ -269,8 +268,8 @@
 	.hob span {
 		display: flex;
 		align-items: center;
-		gap: 10px;
-		padding: 9px 12px;
+		gap: 7px;
+		padding: 9px 8px;
 		border-radius: 12px;
 		background: var(--card2);
 		border: 1px solid var(--line);
@@ -278,12 +277,11 @@
 		font-size: 15px;
 	}
 
-	.hob i {
+	.hob img {
 		flex: none;
-		width: 10px;
-		height: 10px;
-		border-radius: 3px;
-		background: var(--c);
+		width: 22px;
+		height: 22px;
+		object-fit: contain;
 	}
 
 	.hobbies {

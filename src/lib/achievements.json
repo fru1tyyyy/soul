@@ -1,5 +1,5 @@
 {
-	"updated": "2026-12-26T17:17:26.851Z",
+	"updated": "2026-12-27T05:59:33.587Z",
 	"games": {
 		"sekiro": {
 			"done": 34,
@@ -112,6 +112,18 @@
 		"silksong": {
 			"done": 53,
 			"total": 56
+		},
+		"ori1": {
+			"done": 43,
+			"total": 57
+		},
+		"ori2": {
+			"done": 9,
+			"total": 37
+		},
+		"celeste": {
+			"done": 32,
+			"total": 32
 		}
 	}
 }
