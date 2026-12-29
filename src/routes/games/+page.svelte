@@ -12,12 +12,12 @@
 
 	const games = [
 		{ key: 'sekiro', name: 'Sekiro: Shadows Die Twice', studio: 'FromSoftware', tags: ['Samurai', 'Posture combat'], cat: 'souls', img: 'games/sekiro.jpg' },
-		{ key: 'pbz', name: 'Phantom Blade Zero', studio: 'S-GAME', tags: ['Kung fu action', 'Wuxia'], cat: 'souls', img: 'games/pbz.jpg' },
+		{ key: 'pbz', name: 'Phantom Blade Zero', studio: 'S-GAME', tags: ['Kung fu action', 'Wuxia'], cat: 'souls', img: 'games/pbz1.jpg' },
 		{ key: 'wukong', name: 'Black Myth: Wukong', studio: 'Game Science', tags: ['Action RPG', 'Chinese myth'], cat: 'souls', img: 'games/wukong.jpg' },
 		{ key: 'elden', name: 'Elden Ring', studio: 'FromSoftware', tags: ['Open world', 'Soulslike'], cat: 'souls', img: 'games/eldenring.avif' },
 		{ key: 'khazan', name: 'The First Berserker: Khazan', studio: 'Neople', tags: ['Soulslike', 'Hardcore action'], cat: 'souls', img: 'games/khazan.jpg' },
 		{ key: 'mhw', name: 'Monster Hunter: Wild', studio: 'Capcom', tags: ['Action RPG', 'Hunting'], cat: 'souls', img: '/games/mhw.jpg' },
-		{ key: 'lies', name: 'Lies of P', studio: 'Round8 Studio', tags: ['Soulslike', 'Gothic'], cat: 'souls', img: 'games/liesp.jpg' },
+		{ key: 'lies', name: 'Lies of P', studio: 'Round8 Studio', tags: ['Soulslike', 'Gothic'], cat: 'souls', img: 'games/liesofp.jpg' },
 		{ key: 'ds3', name: 'Dark Souls III', studio: 'FromSoftware', tags: ['Dark fantasy', 'Soulslike'], cat: 'souls', img: 'games/ds3.jpg' },
 		{ key: 'oni', name: 'Onimusha Way of the Sword', studio: 'Capcom', tags: ['Samurai', 'Swordplay'], cat: 'souls', img: 'games/onimusha.jpeg' },
 
@@ -26,6 +26,7 @@
 		{ key: 'ori2', name: 'Ori and the Will of the Wisps', studio: 'Moon Studios', tags: ['Platformer', '2D'], cat: '2d', img: 'games/ori2.jpg' },
 		{ key: 'hk', name: 'Hollow Knight', studio: 'Team Cherry', tags: ['Metroidvania', '2D'], cat: '2d', img: 'games/hk.jpg' },
 		{ key: 'silksong', name: "Hollow Knight: Silksong", studio: 'Team Cherry', tags: ['Metroidvania', '2D'], cat: '2d', img: 'games/silksong.jpg' },
+		{ key: 'ninesols', name: 'Nine Sols', studio: 'RedCandleGames', tags: ['Metroidvania', 'Soulslike'], cat: '2d', img: 'games/ninesols.jpg' },
 
 		{ key: 'spidey1', name: "Marvel's Spider-Man", studio: 'Insomniac Games', tags: ['Open world', 'Superhero'], cat: 'hero', img: 'games/spiderman1.jpg' },
         { key: 'spidey2', name: "Marvel's Spider-Man: Miles Morales", studio: 'Insomniac Games', tags: ['Open world', 'Superhero'], cat: 'hero', img: 'games/miles.jpg' },

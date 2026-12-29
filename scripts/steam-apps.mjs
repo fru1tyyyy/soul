@@ -35,5 +35,6 @@ export const steamApps = {
 	silksong: 1030300,
 	ori1: 387290,
 	ori2: 1057090,
-	celeste: 504230
+	celeste: 504230,
+	ninesols: 1809540
 };

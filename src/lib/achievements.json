@@ -1,5 +1,5 @@
 {
-	"updated": "2026-12-27T05:59:33.587Z",
+	"updated": "2026-12-29T16:06:37.137Z",
 	"games": {
 		"sekiro": {
 			"done": 34,
@@ -124,6 +124,10 @@
 		"celeste": {
 			"done": 32,
 			"total": 32
+		},
+		"ninesols": {
+			"done": 3,
+			"total": 35
 		}
 	}
 }

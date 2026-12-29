@@ -32,7 +32,6 @@
 		today = (new Date().getDay() + 6) % 7;
 	});
 
-	// name, colour, icon (in static/icons)
 	const hobbies = [
 		['Gaming', '#ff6a2b', 'icons/gaming.png'], ['Coding', '#4fd6ff', 'icons/coding.png'], ['Cubing', '#b9b8ff', 'icons/cubing.png'],
 		['Music', '#6dff9a', 'icons/music.png'], ['Workout', '#e8202c', 'icons/workout.png'], ['Sleep', '#ffb9d6', 'icons/sleep.png']
@@ -57,7 +56,7 @@
 
 	<div class="sel">
 		<div class="card port slide" use:reveal>
-			<div class="frame"><img src={asset('killuapfp.jpg')} alt="pfp" /></div>
+			<div class="frame"><img src={asset('pfp1.jpg')} alt="pfp" /></div>
 			<div class="plate">
 				<div><h2>Yu Been</h2><div class="soft">Full-stack developer</div></div>
 				<div class="px ready">Ready</div>
