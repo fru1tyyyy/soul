@@ -22,9 +22,9 @@ d 1
 
 Ns 0
 
-map_Ka sword2.png
-map_Kd sword2.png
-map_d sword2.png
+map_Ka item2.png
+map_Kd item2.png
+map_d item2.png
 
 newmtl Handle1Mtl
 Material Color
@@ -36,7 +36,7 @@ d 1
 
 Ns 0
 
-map_Ka sword1.png
-map_Kd sword1.png
-map_d sword1.png
+map_Ka item1.png
+map_Kd item1.png
+map_d item1.png
 

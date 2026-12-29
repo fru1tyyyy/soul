@@ -96,7 +96,6 @@
 				{/if}
 			</div>
 		</div>
-		<a class="btn" href={steam} target="_blank" rel="noopener noreferrer">Add me on Steam</a>
 	</div>
 
 	{#key filter}
